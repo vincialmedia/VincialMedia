@@ -18,6 +18,10 @@ const MODFILE = path.join(ROOT, 'lastmod.json'), MOD = fs.existsSync(MODFILE) ? 
 /* The phone number is deliberately absent from the HTML, the structured data and llms.txt, so page scrapers find nothing.
    It sits encoded in src/app.js and is built in the browser when a visitor clicks "Telefon anzeigen". */
 const GSV = 'RxrhpDdeCiLf75Rizc6_TtQwKls1UCBaUVUGbqtKq8g';
+/* Vercel Web Analytics: no cookies, served from this domain, so it runs without the consent bar (Google Analytics still waits for a yes).
+   The tag below must stay byte-identical to VA_TAG in scripts/analytics-path.mjs, which swaps in Vercel's per-build path at deploy time. */
+const VA = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>`;
 
 fs.rmSync(OUT, { recursive: true, force: true });
 const outPub = p => { const f = path.join(OUT, 'public', p); fs.mkdirSync(path.dirname(f), { recursive: true }); return f; };
@@ -127,6 +131,7 @@ ${view === 'home' ? `<meta name="google-site-verification" content="${GSV}">\n` 
 <style>${CSS}</style>
 <script type="application/ld+json">${graph(T, lang, view, mod)}</script>
 <script src="${APP}" defer></script>
+${VA}
 </head>`;
 }
 

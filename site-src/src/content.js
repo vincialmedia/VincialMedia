@@ -1019,6 +1019,7 @@ window.C = {
        "Beim Aufruf der Website: IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser und Gerät. Der Hosting-Anbieter speichert sie in Logdateien, um die Seite auszuliefern und Angriffe abzuwehren.",
        "Bei einer Offertanfrage oder Nachricht: Name, E-Mail-Adresse, Telefonnummer, falls Sie sie angeben, die gewählten Leistungen und was Sie mir schreiben.",
        "Bei einem Auftrag: Vertrags- und Rechnungsdaten, Projektunterlagen und die Zugänge, die Sie mir geben.",
+       "Für die Besucherstatistik, ohne Cookies: aufgerufene Seite, verweisende Seite, ungefährer Standort, Gerätetyp, Browser und Betriebssystem. Mehr dazu weiter unten.",
        "Mit Ihrer Zustimmung: Nutzungsdaten über Google Analytics. Mehr dazu weiter unten.",
        "In Ihrem Browser: die gewählte Sprache und Ihre Cookie-Entscheidung. Beides bleibt auf Ihrem Gerät."
       ]
@@ -1030,9 +1031,10 @@ window.C = {
       ]
      },
      {
-      "h": "Cookies und Google Analytics",
+      "h": "Cookies, Besucherstatistik und Google Analytics",
       "p": [
        "Die Website selbst setzt keine Cookies. Sprache und Cookie-Entscheidung liegen im lokalen Speicher Ihres Browsers.",
+       "Für eine einfache Besucherstatistik nutze ich Vercel Web Analytics. Der Dienst setzt keine Cookies und erfasst pro Seitenaufruf den Zeitpunkt, die Seite, die verweisende Seite, den ungefähren Standort, Gerätetyp, Browser und Betriebssystem. Besuche zählt er über einen Hash aus der Anfrage, den Vercel nach 24 Stunden verwirft. Ich sehe daraus Summen, keine Personen.",
        "Google Analytics lädt erst, wenn Sie zustimmen. Dann setzt Google Cookies und erfasst, welche Seiten Sie aufrufen, wie lange Sie bleiben, woher Sie kommen und welches Gerät Sie verwenden. Ich sehe daraus Statistiken, keine Namen.",
        "Ihre Entscheidung ändern Sie jederzeit über «Cookie-Einstellungen» im Fuss der Seite. Cookies können Sie auch in Ihrem Browser sperren oder löschen."
       ]
@@ -1048,7 +1050,7 @@ window.C = {
        "rows": [
         [
          "Vercel",
-         "Hosting der Website",
+         "Hosting der Website, Besucherstatistik ohne Cookies (Web Analytics)",
          "USA"
         ],
         [
@@ -1094,7 +1096,7 @@ window.C = {
        ]
       },
       "p": [
-       "Diese Anbieter bearbeiten Daten in meinem Auftrag oder in eigener Verantwortung nach ihren Datenschutzerklärungen. Stand der Liste: November 2026."
+       "Diese Anbieter bearbeiten Daten in meinem Auftrag oder in eigener Verantwortung nach ihren Datenschutzerklärungen. Stand der Liste: Dezember 2026."
       ]
      },
      {
@@ -1122,13 +1124,13 @@ window.C = {
       "h": "Ihre Rechte",
       "p": [
        "Sie können Auskunft darüber verlangen, welche Daten ich über Sie bearbeite. Sie können sie berichtigen, löschen oder herausgeben lassen und einer Bearbeitung widersprechen. Eine E-Mail genügt.",
-       "Sie können sich ausserdem an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden. Soweit die Datenschutz-Grundverordnung der EU gilt, stütze ich mich auf Ihre Einwilligung, auf die Erfüllung eines Vertrags und auf mein berechtigtes Interesse an einem sicheren Angebot."
+       "Sie können sich ausserdem an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden. Soweit die Datenschutz-Grundverordnung der EU gilt, stütze ich mich auf Ihre Einwilligung, auf die Erfüllung eines Vertrags und auf mein berechtigtes Interesse an einem sicheren Angebot und an einer Besucherstatistik ohne Cookies."
       ]
      },
      {
       "h": "Stand",
       "p": [
-       "November 2026. Wenn sich an der Bearbeitung etwas ändert, steht es hier."
+       "Dezember 2026. Wenn sich an der Bearbeitung etwas ändert, steht es hier."
       ]
      }
     ]
@@ -2550,6 +2552,7 @@ window.C = {
        "When you open the website: IP address, time, page requested, browser and device. The hosting provider keeps them in log files to deliver the page and fend off attacks.",
        "When you request a quote or send a message: name, email address, phone number if you give one, the services you picked and whatever you write.",
        "When you place an order: contract and invoice details, project material and the logins you give me.",
+       "For visitor statistics, without cookies: page viewed, referring page, approximate location, device type, browser and operating system. More on that below.",
        "With your consent: usage data through Google Analytics. More on that below.",
        "In your browser: the language you chose and your cookie decision. Both stay on your device."
       ]
@@ -2561,9 +2564,10 @@ window.C = {
       ]
      },
      {
-      "h": "Cookies and Google Analytics",
+      "h": "Cookies, visitor statistics and Google Analytics",
       "p": [
        "The website sets no cookies of its own. Language and cookie decision sit in your browser’s local storage.",
+       "For simple visitor statistics I use Vercel Web Analytics. It sets no cookies and records, for each page view, the time, the page, the referring page, the approximate location, device type, browser and operating system. It counts visits with a hash built from the request, which Vercel discards after 24 hours. I see totals from that, no individuals.",
        "Google Analytics only loads once you agree. Google then sets cookies and records which pages you open, how long you stay, where you came from and which device you use. I see statistics from that, no names.",
        "You can change your decision at any time under “Cookie settings” in the footer. You can also block or delete cookies in your browser."
       ]
@@ -2579,7 +2583,7 @@ window.C = {
        "rows": [
         [
          "Vercel",
-         "Hosting the website",
+         "Hosting the website, visitor statistics without cookies (Web Analytics)",
          "USA"
         ],
         [
@@ -2625,7 +2629,7 @@ window.C = {
        ]
       },
       "p": [
-       "These providers process data on my behalf or as controllers in their own right under their privacy policies. List as of November 2026."
+       "These providers process data on my behalf or as controllers in their own right under their privacy policies. List as of December 2026."
       ]
      },
      {
@@ -2653,13 +2657,13 @@ window.C = {
       "h": "Your rights",
       "p": [
        "You can ask which data I process about you. You can have it corrected, deleted or handed over, and you can object to processing. An email is enough.",
-       "You can also contact the Federal Data Protection and Information Commissioner (FDPIC). Where the EU General Data Protection Regulation applies, I rely on your consent, on performing a contract and on my legitimate interest in a secure service."
+       "You can also contact the Federal Data Protection and Information Commissioner (FDPIC). Where the EU General Data Protection Regulation applies, I rely on your consent, on performing a contract and on my legitimate interest in a secure service and in visitor statistics without cookies."
       ]
      },
      {
       "h": "Last updated",
       "p": [
-       "November 2026. If the processing changes, it will say so here."
+       "December 2026. If the processing changes, it will say so here."
       ]
      }
     ]
