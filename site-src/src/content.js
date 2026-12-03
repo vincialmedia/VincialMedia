@@ -1003,6 +1003,7 @@ window.C = {
     "title": "Datenschutzerklärung | VincialMedia",
     "desc": "Datenschutzerklärung von VincialMedia: welche Daten bearbeitet werden, welche Dienste wie Google Analytics und KI im Einsatz sind und welche Rechte Sie haben.",
     "h1": "Datenschutzerklärung",
+    "by": "Von Vincent Hänggi · Stand Dezember 2026",
     "lead": "Hier steht, welche Personendaten VincialMedia bearbeitet, wozu, wer sie erhält und welche Rechte Sie haben. Die Erklärung gilt für diese Website und für die Zusammenarbeit mit mir.",
     "sections": [
      {
@@ -2536,6 +2537,7 @@ window.C = {
     "title": "Privacy policy | VincialMedia",
     "desc": "Privacy policy for VincialMedia: which data is processed, which services such as Google Analytics and AI are in use, and which rights you have.",
     "h1": "Privacy policy",
+    "by": "By Vincent Hänggi · Updated December 2026",
     "lead": "This page says which personal data VincialMedia processes, why, who receives it and which rights you have. It covers this website and working with me.",
     "sections": [
      {

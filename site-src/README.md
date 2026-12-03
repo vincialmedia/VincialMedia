@@ -50,7 +50,9 @@ The quote form posts to `src/pages/api/offerte.ts`, which sends through Resend.
 
 GA4 `G-K43H5KD1R1` loads only after the visitor accepts in the consent bar. Events: `form_start`, `generate_lead` (value in CHF).
 
-Vercel Web Analytics counts page views on every page, without cookies and without the consent bar. `build.mjs` writes the tag with Vercel's default path into each page. On Vercel, `scripts/analytics-path.mjs` (npm `prebuild`) replaces it with the path Vercel generates for that build, which content blockers do not know. Numbers are in the Vercel dashboard under Analytics. Vercel bills $0.03 per 1,000 page views on the Pro plan.
+Vercel Web Analytics counts page views on every page, without cookies and without the consent bar. `build.mjs` writes the script tag into each page's head. Numbers are in the Vercel dashboard under Analytics. Vercel bills $0.03 per 1,000 page views on the Pro plan. Visitors whose content blocker stops `/_vercel/insights/` are not counted.
+
+The line under each page title ("Stand November 2026") comes from `page.by` in `src/content.js`. A legal page can carry its own date with a `by` field, as Datenschutz does.
 
 ## Local test
 

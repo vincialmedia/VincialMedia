@@ -18,8 +18,7 @@ const MODFILE = path.join(ROOT, 'lastmod.json'), MOD = fs.existsSync(MODFILE) ? 
 /* The phone number is deliberately absent from the HTML, the structured data and llms.txt, so page scrapers find nothing.
    It sits encoded in src/app.js and is built in the browser when a visitor clicks "Telefon anzeigen". */
 const GSV = 'RxrhpDdeCiLf75Rizc6_TtQwKls1UCBaUVUGbqtKq8g';
-/* Vercel Web Analytics: no cookies, served from this domain, so it runs without the consent bar (Google Analytics still waits for a yes).
-   The tag below must stay byte-identical to VA_TAG in scripts/analytics-path.mjs, which swaps in Vercel's per-build path at deploy time. */
+/* Vercel Web Analytics: no cookies, served from this domain, so it runs without the consent bar (Google Analytics still waits for a yes). */
 const VA = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>`;
 
@@ -322,7 +321,7 @@ function docPage(T, lang, slug) {
   const prices = () => tab([T.page.svc, ...ORDER.map(s => f.size[s])], SVCS.map(k => [`<a href="${url(SVCPAGE[k], lang)}">${esc(f.svc[k])}</a>`, ...ORDER.map((s, i) => esc(priceText(T, k, i)))]));
   const top = [
     `<nav class="crumb" aria-label="Breadcrumb"><a href="${H}">${esc(T.nav.home)}</a> › ${esc(d.nav)}</nav>`,
-    `<h1>${esc(d.h1)}</h1>`, `<p class="lead">${esc(d.lead)}</p>`, `<p class="by">${esc(T.page.by)}</p>`
+    `<h1>${esc(d.h1)}</h1>`, `<p class="lead">${esc(d.lead)}</p>`, `<p class="by">${esc(d.by || T.page.by)}</p>`
   ].map((h, i) => h.replace(/^<(\w+)/, `<$1${st(i)}`));
   return `<article id="page"><div class="pg wrap doc enter">
   ${top.join('\n  ')}
