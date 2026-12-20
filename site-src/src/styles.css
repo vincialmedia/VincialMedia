@@ -405,6 +405,28 @@ html:not(.js) .phr{display:none}
 .cs p{color:var(--soft);font-size:clamp(17px,1.7vw,19px);max-width:52ch}
 .cs .tl{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-size:17px}
 @media(max-width:860px){.cs{grid-template-columns:1fr}.cs .csv{order:-1}}
+/* own projects: the cards stack by default. app.js adds .pin when the screen has room and motion is allowed: one pinned stage,
+   the cards slide sideways while you scroll, the pills below show which card is up and jump to a card */
+.pjc{padding-block:clamp(56px,8vw,110px)}
+.pjc+.pjc{padding-top:0}
+.pjn{display:none}
+.pj.pin{height:calc(var(--n) * 100vh);height:calc(var(--n) * 100svh)}
+.pj.pin .pjs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;display:flex;flex-direction:column;justify-content:center;padding-top:56px}
+.pj.pin .pjt{display:flex;width:calc(var(--n) * 100%);will-change:transform}
+.pj.pin .pjc{flex:1 1 0;padding:0;display:flex;flex-direction:column;justify-content:center}
+.pj.pin .pjc>.wrap{width:100%}
+.pj.pin .pjn{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;position:relative;margin:clamp(20px,5vh,48px) auto 0;padding:0 16px 14px}
+.pjn button{background:none;border:1px solid #3a3a3c;border-radius:999px;color:var(--mute);font-size:14px;font-weight:600;min-height:44px;padding:0 18px;cursor:pointer;transition:color .3s,border-color .3s,background-color .3s}
+.pjn button:hover{color:var(--ink)}
+.pjn button[aria-current=true]{color:var(--ink);border-color:#6e6e73;background:var(--panel2)}
+.pjb{position:absolute;left:50%;bottom:0;width:96px;height:2px;margin-left:-48px;background:var(--line);border-radius:2px;overflow:hidden}
+.pjb i{position:absolute;inset:0;background:var(--link);transform:scaleX(0);transform-origin:left}
+@media(max-width:860px){
+ .pj.pin .cs{gap:12px}
+ .pj.pin .csv{width:min(100%,calc(36vh * 16 / 9));width:min(100%,calc(36svh * 16 / 9));margin-inline:auto}
+ .pj.pin .cs h2{font-size:clamp(26px,6.4vw,34px);margin:6px 0 10px}
+}
+@media(max-width:699px){.pj.pin .csv{width:min(100%,calc(34vh * 5 / 4));width:min(100%,calc(34svh * 5 / 4))}}
 .region{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 
 .ctop{margin-top:26px}

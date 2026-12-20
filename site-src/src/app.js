@@ -132,6 +132,71 @@ if (sv) {
   }
 }
 
+/* own projects on the homepage: one pinned stage, the cards slide sideways while you scroll. Only with motion allowed and when
+   the tallest card fits below the header; otherwise the cards stay stacked, as they are without JavaScript */
+const pj = $('case'), pjs = $('pjs');
+if (pj && pjs) {
+  const track = $('pjt'), cards = [...track.children], n = cards.length, vis = cards.map(c => c.querySelector('.csv'));
+  const btns = [...pj.querySelectorAll('[data-pj]')], bar = $('pjb'), pills = $('pjn');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const span = () => Math.max(1, pj.offsetHeight - pjs.offsetHeight);
+  const prog = () => clamp(-pj.getBoundingClientRect().top / span(), 0, 1);
+  /* scroll progress to card position: each card stays put for a while, then glides over to the next one */
+  const pos = p => { const u = p * (n - 1), k = Math.min(n - 2, Math.floor(u)); return k + ease(clamp((u - k - .2) / .6, 0, 1)); };
+  let pinned = false, cur = 0, raf = 0, last = 0, running = false, up = -1, lw = 0, lh = 0;
+  const draw = p => {
+    const s = pos(p);
+    track.style.transform = `translate3d(${(-s * 100 / n).toFixed(3)}%,0,0)`;
+    /* the card on its way out dims, and its devices trail the text a little */
+    cards.forEach((c, i) => { c.style.opacity = (1 - Math.min(1, Math.abs(s - i)) * .65).toFixed(3); vis[i].style.transform = `translate3d(${((i - s) * 14).toFixed(2)}%,0,0)`; });
+    const a = Math.round(s);
+    if (a !== up) { up = a; btns.forEach((b, i) => b.setAttribute('aria-current', i === a ? 'true' : 'false')); }
+    if (bar) bar.style.transform = `scaleX(${(s / (n - 1)).toFixed(4)})`;
+  };
+  const fit = () => {
+    const was = pinned;
+    pj.classList.toggle('pin', live && !reduce && n > 1);
+    if (pj.classList.contains('pin')) {
+      const need = Math.max(...cards.map(c => c.firstElementChild.offsetHeight)) + (pills ? pills.offsetHeight + parseFloat(getComputedStyle(pills).marginTop) : 0);
+      if (need > pjs.clientHeight - 56 - 16) pj.classList.remove('pin');
+    }
+    pinned = pj.classList.contains('pin');
+    if (pinned) { cards.forEach((c, i) => { const r = c.querySelector('.rv'); if (i && r) r.classList.add('seen'); }); cur = prog(); draw(cur); }
+    else if (was) { track.style.transform = ''; cards.forEach((c, i) => { c.style.opacity = ''; vis[i].style.transform = ''; }); }
+  };
+  /* measuring forces a layout of the whole page, so it waits until the section is about one screen away (nothing to measure on
+     a first load that never gets there). Approached from above, the switch happens while the section is still off screen.
+     Mobile toolbars change the height a little while scrolling; only a real resize decides again. */
+  let decided = false, rz = 0;
+  const refit = force => { if (force === true || innerWidth !== lw || Math.abs(innerHeight - lh) > 140) { lw = innerWidth; lh = innerHeight; fit(); } };
+  const near = new IntersectionObserver(es => { if (es[0].isIntersecting && es[0].boundingClientRect.top > 0) { decided = true; near.disconnect(); refit(true); } }, { rootMargin: '0px 0px 100% 0px' });
+  near.observe(pj);
+  addEventListener('resize', () => { if (decided && !rz) rz = requestAnimationFrame(() => { rz = 0; refit(); }); }, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (decided) refit(true); });
+  /* damped like the hero: frames only while the position is still catching up with the scroll */
+  const tick = now => {
+    raf = 0; if (!running || !pinned) return;
+    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+    const target = prog();
+    cur += (target - cur) * (1 - Math.exp(-dt * 9));
+    if (Math.abs(target - cur) < .0003) cur = target;
+    draw(cur);
+    if (cur !== target) raf = requestAnimationFrame(tick);
+  };
+  const kick = () => { if (running && pinned && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  addEventListener('scroll', kick, { passive: true });
+  new IntersectionObserver(es => { running = es[0].isIntersecting; kick(); }).observe(pj);
+  /* the pills jump to a card; a link reached with the Tab key brings its card in */
+  const go = (i, now) => scrollTo({ top: Math.round(pj.getBoundingClientRect().top + scrollY + i / (n - 1) * span()), behavior: now || reduce ? 'auto' : 'smooth' });
+  btns.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  track.addEventListener('focusin', e => {
+    pjs.scrollLeft = 0;
+    if (!pinned) return;
+    const i = cards.findIndex(c => c.contains(e.target));
+    if (i >= 0 && i !== Math.round(pos(prog()))) go(i, true);
+  });
+}
+
 /* everything below exists on the homepage only */
 const finder = $('finder');
 if (finder) {

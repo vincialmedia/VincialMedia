@@ -33,7 +33,15 @@ python3 site-src/tests/posters.py          # all stills, or name some: posters.p
 sh site-src/sync.sh
 ```
 
-The BuyAuto still uses two real screenshots in `vis-src/` (1600x974 for the laptop, 720x1558 for the phone). Replace them and run `posters.py case` when the site changes.
+## Own projects on the homepage
+
+The section `#case` shows Vincent's own projects, one card each: BuyAuto and Kita Atlas. On laptops, tablets and tall phones the cards sit on one pinned stage and slide sideways while you scroll, with pills underneath to jump between them. Phones where a card would not fit under the header, visitors with reduced motion and the page without JavaScript get the cards stacked. `app.js` decides when the section is about one screen away, so a first load measures nothing.
+
+Each card's picture is a still of the 3D laptop and phone with two real screenshots in `vis-src/` (`<name>-d.webp` 1600x974 for the laptop, `<name>-m.webp` 720x1558 for the phone). To add a project or refresh one after its site changed:
+
+1. Put the two screenshots in `vis-src/` (the Kita Atlas ones were taken from a local build of the kita-atlas repo: the homepage for the laptop, Zürich Kreis 3 for the phone).
+2. Name them in `CASES` in `tests/posters.py` with the address for the browser bar, add a line to `JOBS`, and run `posters.py <name>`.
+3. Add the card under `cs.items` in `src/content.js` (German and English), with `vis` set to that name.
 
 ## Forms
 

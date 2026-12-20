@@ -1529,11 +1529,31 @@ window.C = {
    }
   },
   "cs": {
-   "k": "Eigenes Projekt",
-   "h": "BuyAuto: von mir gebaut, von mir betrieben.",
-   "p": "BuyAuto ist mein Marktplatz für Leasingübernahmen in der Schweiz. Website, Werbung und die Automationen dahinter stammen von mir. Was ich Ihnen anbiete, läuft dort jeden Tag.",
-   "link": "buyauto.ch ansehen",
-   "alt": "Die Website buyauto.ch auf einem Laptop und einem Smartphone, in 3D dargestellt"
+   "nav": "Eigene Projekte",
+   "items": [
+    {
+     "id": "buyauto",
+     "name": "BuyAuto",
+     "vis": "case",
+     "url": "https://www.buyauto.ch/",
+     "k": "Eigenes Projekt",
+     "h": "BuyAuto: von mir gebaut, von mir betrieben.",
+     "p": "BuyAuto ist mein Marktplatz für Leasingübernahmen in der Schweiz. Website, Werbung und die Automationen dahinter stammen von mir. Was ich Ihnen anbiete, läuft dort jeden Tag.",
+     "link": "buyauto.ch ansehen",
+     "alt": "Die Website buyauto.ch auf einem Laptop und einem Smartphone, in 3D dargestellt"
+    },
+    {
+     "id": "kita-atlas",
+     "name": "Kita Atlas",
+     "vis": "kita",
+     "url": "https://www.kita-atlas.ch/",
+     "k": "Eigenes Projekt",
+     "h": "Kita Atlas: das Kita-Verzeichnis für die ganze Schweiz.",
+     "p": "Kita Atlas ist mein Verzeichnis für über 3’000 Kitas aus allen 26 Kantonen, in vier Sprachen. Die gut 15’000 Seiten entstehen aus den amtlichen Listen von Kantonen und Gemeinden und sind für Google und KI-Assistenten wie ChatGPT gebaut.",
+     "link": "kita-atlas.ch ansehen",
+     "alt": "Die Website kita-atlas.ch auf einem Laptop und einem Smartphone, in 3D dargestellt"
+    }
+   ]
   }
  },
  "en": {
@@ -3063,11 +3083,31 @@ window.C = {
    }
   },
   "cs": {
-   "k": "Own project",
-   "h": "BuyAuto: built by me, run by me.",
-   "p": "BuyAuto is my marketplace for lease takeovers in Switzerland. Its website, its ads and the automations behind it are my work. What I offer you runs there every day.",
-   "link": "Visit buyauto.ch",
-   "alt": "The buyauto.ch website on a laptop and a smartphone, shown in 3D"
+   "nav": "Own projects",
+   "items": [
+    {
+     "id": "buyauto",
+     "name": "BuyAuto",
+     "vis": "case",
+     "url": "https://www.buyauto.ch/",
+     "k": "Own project",
+     "h": "BuyAuto: built by me, run by me.",
+     "p": "BuyAuto is my marketplace for lease takeovers in Switzerland. Its website, its ads and the automations behind it are my work. What I offer you runs there every day.",
+     "link": "Visit buyauto.ch",
+     "alt": "The buyauto.ch website on a laptop and a smartphone, shown in 3D"
+    },
+    {
+     "id": "kita-atlas",
+     "name": "Kita Atlas",
+     "vis": "kita",
+     "url": "https://www.kita-atlas.ch/",
+     "k": "Own project",
+     "h": "Kita Atlas: the daycare directory for all of Switzerland.",
+     "p": "Kita Atlas is my directory of over 3’000 daycare centres from all 26 cantons, in four languages. More than 15’000 pages are generated from the official lists of cantons and municipalities, built for Google and AI assistants like ChatGPT.",
+     "link": "Visit kita-atlas.ch",
+     "alt": "The kita-atlas.ch website on a laptop and a smartphone, shown in 3D"
+    }
+   ]
   }
  }
 };

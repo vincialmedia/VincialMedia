@@ -171,10 +171,31 @@ function footer(T, lang, view) {
 </div>`;
 }
 
+/* own projects: one card each (text, link, still of the 3D devices rendered by tests/posters.py). With room on screen and motion
+   allowed, app.js pins them on one stage that slides from card to card while you scroll; otherwise they stack. */
+function projects(T) {
+  const items = T.cs.items.filter(c => VIS[`${c.vis}-w`]);
+  if (!items.length) return '';
+  const card = c => {
+    const W = VIS[`${c.vis}-w`], S = VIS[`${c.vis}-t`];
+    return `<article class="pjc" id="pj-${c.id}" aria-labelledby="pjh-${c.id}"><div class="wrap"><div class="cs rv">
+     <div><small>${esc(c.k)}</small><h2 id="pjh-${c.id}">${esc(c.h)}</h2><p>${esc(c.p)}</p><a class="tl" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.link)} ›</a></div>
+     <div class="csv"><picture>${S ? `<source media="(max-width:699px)" srcset="${S}" width="900" height="720">` : ''}<img src="${W}" width="1600" height="900" alt="${esc(c.alt)}" loading="lazy" decoding="async"></picture></div>
+    </div></div></article>`;
+  };
+  const nav = items.length > 1 ? `\n   <div class="pjn" id="pjn" role="group" aria-label="${esc(T.cs.nav)}">${items.map((c, i) => `<button type="button" data-pj="${i}" aria-controls="pj-${c.id}" aria-current="${i ? 'false' : 'true'}">${esc(c.name)}</button>`).join('')}<span class="pjb" aria-hidden="true"><i id="pjb"></i></span></div>` : '';
+  return `<section class="pj" id="case" style="--n:${items.length}">
+  <div class="pjs" id="pjs">
+   <div class="pjt" id="pjt">${items.map(card).join('')}</div>${nav}
+  </div>
+ </section>
+
+ `;
+}
+
 function home(T, lang) {
   const F = finderData(T), sel = { web: 's' }, t = totals(F, sel), f = T.finder, fm = f.form, pk = T.pk;
   const privacy = lang === 'en' ? 'privacy policy' : 'Datenschutz', once = lang === 'en' ? 'one-off' : 'einmalig';
-  const csW = VIS['case-w'], csT = VIS['case-t'];
   return `<div id="home">
  <section class="scene" id="scene" data-src="${SCENE}">
   <div class="stage" id="stage">
@@ -247,14 +268,7 @@ function home(T, lang) {
   </div>
  </section>
 
- ${csW ? `<section class="band wrap" id="case">
-  <div class="cs rv">
-   <div><small>${esc(T.cs.k)}</small><h2>${esc(T.cs.h)}</h2><p>${esc(T.cs.p)}</p><a class="tl" href="https://www.buyauto.ch/" target="_blank" rel="noopener">${esc(T.cs.link)} ›</a></div>
-   <div class="csv"><picture>${csT ? `<source media="(max-width:699px)" srcset="${csT}" width="900" height="720">` : ''}<img src="${csW}" width="1600" height="900" alt="${esc(T.cs.alt)}" loading="lazy" decoding="async"></picture></div>
-  </div>
- </section>
-
- ` : ''}<section class="band wrap" id="how">
+ ${projects(T)}<section class="band wrap" id="how">
   <div class="head rv"><h2>${esc(T.how.h)}</h2></div>
   <ol class="steps rv sg" id="steps">${stepsHtml(T)}</ol>
  </section>

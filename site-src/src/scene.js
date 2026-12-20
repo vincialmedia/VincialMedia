@@ -94,7 +94,7 @@ function card(x, X, Y, w, h, r, fill) { x.save(); x.shadowColor = 'rgba(0,0,0,.1
 
 const SW_PX = 1600, VH = 1046, SITE_H = 2500, CH = 72;
 const BLUE = '#0071e3', INK = '#1d1d1f', MUTE = '#6e6e73';
-const URLBAR = SHOT === 'case' ? 'buyauto.ch' : S.url;
+const URLBAR = SHOT === 'case' ? (window.__caseUrl || 'buyauto.ch') : S.url;   // own projects: posters.py names the address
 const COOL = [[0.2, 0.2, 0.7, '122,200,255'], [0.85, 0.25, 0.6, '0,113,227'], [0.75, 0.9, 0.7, '255,170,120'], [0.1, 0.95, 0.55, '255,221,150']];
 const WARM = [[0.2, 0.15, 0.7, '255,214,170'], [0.9, 0.3, 0.6, '255,140,105'], [0.5, 1, 0.7, '255,196,120']];
 const MINT = [[0.2, 0.2, 0.7, '170,236,214'], [0.9, 0.3, 0.6, '70,180,160'], [0.4, 1, 0.7, '190,225,255']];

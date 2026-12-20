@@ -2,7 +2,8 @@
 
 Run against a local build:  python3 site-src/tests/posters.py [shot ...]
 Needs playwright and Pillow. The stills are what visitors without a GPU see, and what everyone sees until the 3D model has loaded.
-For the "case" shot put two screenshots next to this file's output folder: vis-src/buyauto-d.webp (1600x974) and vis-src/buyauto-m.webp (720x1558).
+Own projects on the homepage (CASES below) need two screenshots each in vis-src/: <name>-d.webp (1600x974, laptop)
+and <name>-m.webp (720x1558, phone). "case" is BuyAuto, "kita" is Kita Atlas.
 """
 import asyncio, base64, io, os, sys
 from playwright.async_api import async_playwright
@@ -22,7 +23,10 @@ JOBS = [
     ("app", "/app-entwicklung", "app", {"w": W, "p": P}, True),
     ("auto", "/ki-automation", "auto", {"w": W, "p": P}, True),
     ("case", "/webdesign", "case", {"w": W, "t": T}, False),
+    ("kita", "/webdesign", "case", {"w": W, "t": T}, False),
 ]
+# own projects: still name -> (screenshot prefix in vis-src/, address in the browser bar)
+CASES = {"case": ("buyauto", "buyauto.ch"), "kita": ("kita-atlas", "kita-atlas.ch")}
 
 ISO = "header,footer,.cb,.skip,.pg,.svhero,.cap,.scrim,.hint,.skipf,.svtag,.svstill{display:none!important}html,body{background:#000!important;overflow:hidden!important}.sv{margin:0!important;height:100vh!important}.sv .stage{position:fixed!important;inset:0!important;height:100vh!important}.sv canvas{opacity:1!important;transition:none!important}"
 
@@ -37,14 +41,17 @@ async def main():
         for name, page, shot, sizes, per_lang in JOBS:
             if want and name not in want:
                 continue
-            if shot == "case" and not os.path.exists(os.path.join(SRC, "buyauto-d.webp")):
-                print("skip case: no screenshots in vis-src/"); continue
+            if shot == "case":
+                pre, host = CASES[name]
+                shots = [os.path.join(SRC, "%s-%s.webp" % (pre, k)) for k in "dm"]
+                if not all(os.path.exists(f) for f in shots):
+                    print("skip %s: no screenshots %s-d/-m.webp in vis-src/" % (name, pre)); continue
             for lang in (("de", "en") if per_lang else ("",)):
                 for suf, (w, h) in sizes.items():
                     ctx = await b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
                     pg = await ctx.new_page()
                     if shot == "case":
-                        await pg.add_init_script("window.__shot='case';window.__caseImgs={d:new Image(),m:new Image()};window.__caseImgs.d.src=%r;window.__caseImgs.m.src=%r;" % (data_url(os.path.join(SRC, "buyauto-d.webp")), data_url(os.path.join(SRC, "buyauto-m.webp"))))
+                        await pg.add_init_script("window.__shot='case';window.__caseUrl=%r;window.__caseImgs={d:new Image(),m:new Image()};window.__caseImgs.d.src=%r;window.__caseImgs.m.src=%r;" % (host, data_url(shots[0]), data_url(shots[1])))
                     await pg.add_init_script("try{localStorage.setItem('vm-consent','no')}catch(e){}")
                     await pg.goto(BASE + ("/en" if lang == "en" else "") + page + "?gl=1&poster=1")
                     await pg.add_style_tag(content=ISO)
